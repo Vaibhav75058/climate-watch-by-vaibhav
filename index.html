@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title">
+        <h1>ClimateWatch</h1>
+        <p class="byline">Beautiful, fast, and accessible</p>
+      </div>
+      <div class="controls">
+        <label class="unit-toggle" title="Toggle Celsius / Fahrenheit">
+          <input type="checkbox" id="unitToggle" aria-label="Toggle units" />
+          <span class="track"><span class="thumb"></span></span>
+          <span class="unit-label">°C</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-area" aria-label="Search weather">
+        <form id="searchForm" class="search-form" autocomplete="off">
+          <input id="cityInput" class="search-input" type="search" placeholder="Search city" aria-label="Search city or ZIP" />
+          <button id="searchBtn" class="btn primary" aria-label="Search">Search city</button>
+        </form>
+        <ul id="recentList" class="recent-list" aria-live="polite"></ul>
+      </section>
+
+      <section id="weatherCard" class="weather-card" aria-live="polite">
+        <div class="loader" id="loader" hidden></div>
+        <div class="content" hidden>
+          <div class="top">
+            <div class="location">
+              <h2 id="locationName">—</h2>
+              <p id="localTime" class="muted">—</p>
+            </div>
+            <div class="summary">
+              <div class="temp">
+                <span id="tempVal">—</span>
+                <small id="tempUnit">°C</small>
+              </div>
+              <div id="weatherIcon" class="weather-icon" aria-hidden="true"></div>
+              <div id="weatherDesc" class="desc muted">—</div>
+            </div>
+          </div>
+
+          <div class="details" id="details">
+            <div class="detail"><strong>Humidity</strong><span id="humidity">—</span></div>
+            <div class="detail"><strong>Wind</strong><span id="wind">—</span></div>
+            <div class="detail"><strong>Feels like</strong><span id="feels">—</span></div>
+            <div class="detail"><strong>Pressure</strong><span id="pressure">—</span></div>
+          </div>
+
+          <div id="forecast" class="forecast"></div>
+        </div>
+
+        <div class="message" id="message" role="status" aria-live="polite" tabindex="-1">Start by searching for a city above ✨</div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
